@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Contacto | Sazón Express{% endblock %}
+{% block content %}
+<section class="pagina-titulo">
+  <p class="etiqueta">Estamos para atenderte</p>
+  <h1>Contacto y pedidos</h1>
+  <p>Completa el formulario para enviar una consulta.</p>
+</section>
+<section class="formulario-contenedor">
+  <form method="POST" action="{{ url_for('contacto') }}">
+    <div class="campo"><label for="nombre">Nombre completo</label><input id="nombre" name="nombre" type="text" autocomplete="name" required></div>
+    <div class="campo"><label for="correo">Correo electrónico</label><input id="correo" name="correo" type="email" autocomplete="email" required></div>
+    <div class="campo"><label for="telefono">Número de teléfono</label><input id="telefono" name="telefono" type="tel" autocomplete="tel" required></div>
+    <div class="campo"><label for="asunto">Asunto</label><input id="asunto" name="asunto" type="text" required></div>
+    <div class="campo"><label for="mensaje">Mensaje o pedido</label><textarea id="mensaje" name="mensaje" rows="5" required></textarea></div>
+    <button class="boton" type="submit">Enviar mensaje</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Menú | Sazón Express{% endblock %}
+{% block content %}
+<section class="pagina-titulo">
+  <p class="etiqueta">Nuestros alimentos</p>
+  <h1>Menú de Sazón Express</h1>
+  <p>Consulta los platillos disponibles y sus precios.</p>
+</section>
+
+<!-- BUSCADOR -->
+<form action="{{ url_for('buscar') }}" method="GET" class="buscador">
+
+    <input
+        type="text"
+        name="nombre"
+        placeholder="¿Qué comida buscas?"
+        required
+    >
+
+    <button type="submit">Buscar</button>
+
+</form>
+
+
+<!-- MENSAJE -->
+{% if mensaje %}
+    <p>{{ mensaje }}</p>
+{% endif %}
+
+<section class="tarjetas">
+  {% for p in productos %}
+    <article class="tarjeta producto" itemscope itemtype="https://schema.org/MenuItem">
+      <img src="{{ p.get('imagen') or 'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=600' }}" alt="Fotografía de {{ p.nombre }}" itemprop="image">
+      <div class="tarjeta-cuerpo">
+        <span class="etiqueta">{{ p.categoria }}</span>
+        <h2 itemprop="name">{{ p.nombre }}</h2>
+        <p itemprop="description">{{ p.descripcion }}</p>
+        <strong itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+          <span itemprop="priceCurrency" content="MXN">$</span><span itemprop="price" content="{{ p.precio }}">{{ "%.2f"|format(p.precio) }}</span>
+        </strong>
+        
+      </div>
+    </article>
+  {% else %}
+    <p>No hay productos para mostrar. Comprueba que MongoDB esté iniciado.</p>
+  {% endfor %}
+</section>
+<p id="mensaje-carrito" aria-live="polite"></p>
+<section class="seccion">
+  <h2>Información importante</h2>
+  <ul>
+    <li>Los precios están expresados en pesos mexicanos (MXN).</li>
+    <li>La disponibilidad puede cambiar durante el día.</li>
+    <li>Confirma tu pedido en la sección de contacto.</li>
+  </ul>
+</section>
+{% endblock %}

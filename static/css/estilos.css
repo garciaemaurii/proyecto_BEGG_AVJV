@@ -1,0 +1,258 @@
+
+/* Estilos de la tienda Sazon Express */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #fffaf2;
+    color: #333;
+}
+
+/* Encabezado */
+.encabezado {
+    background-color: #285943;
+    color: white;
+    padding: 15px;
+}
+
+.contenedor {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.barra {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.marca {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.nav-lista {
+    display: flex;
+    gap: 15px;
+    list-style: none;
+}
+
+.nav-lista a {
+    color: white;
+    text-decoration: none;
+}
+
+/* Página principal */
+.hero {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 40px 0;
+}
+
+.hero-texto {
+    flex: 1;
+}
+
+.hero h1 {
+    color: #285943;
+    font-size: 38px;
+}
+
+.hero-img {
+    width: 48%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* Botones */
+.boton {
+    display: inline-block;
+    background-color: #e58b35;
+    color: #222;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.boton:hover {
+    background-color: #d97822;
+}
+
+/* Productos */
+.seccion {
+    padding: 25px 0;
+}
+
+.tarjetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.tarjeta {
+    background-color: white;
+    width: calc(33.333% - 14px);
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.tarjeta img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.tarjeta-cuerpo {
+    padding: 15px;
+}
+
+h2, h3 {
+    color: #285943;
+}
+
+/* Formularios */
+.formulario-contenedor {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.campo {
+    margin-bottom: 15px;
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.campo input,
+.campo textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #bbb;
+    border-radius: 5px;
+}
+
+/* Tablas */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background-color: #285943;
+    color: white;
+}
+
+/* Video y mapa */
+.video {
+    width: 100%;
+    max-width: 650px;
+}
+
+iframe {
+    width: 100%;
+    height: 300px;
+    border: 0;
+}
+
+/* Pie de página */
+.pie {
+    margin-top: 40px;
+    padding: 20px;
+    background-color: #285943;
+    color: white;
+}
+
+/* Adaptación para celulares */
+@media (max-width: 700px) {
+    .hero {
+        flex-direction: column;
+    }
+
+    .hero-img {
+        width: 100%;
+    }
+
+    .tarjeta {
+        width: 100%;
+    }
+}
+
+/* ESTILO DEL BUSCADOR */
+.buscador {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    max-width: 550px;
+    margin: 30px auto;
+    padding: 10px;
+    background-color: #fffaf2;
+    border: 2px solid #285943;
+    border-radius: 12px;
+}
+
+/* CAJA DE TEXTO */
+.buscador input {
+    flex: 1;
+    padding: 13px;
+    border: none;
+    outline: none;
+    background-color: transparent;
+    font-size: 15px;
+    color: #333;
+}
+
+/* BOTON BUSCAR */
+.buscador button {
+    padding: 13px 22px;
+    background-color: #285943;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* EFECTO AL PASAR EL CURSOR */
+.buscador button:hover {
+    background-color: #e58b35;
+}
+
+/* ADAPTACION PARA CELULARES */
+@media (max-width: 500px) {
+    .buscador {
+        margin: 20px 10px;
+    }
+
+    .buscador button {
+        padding: 12px;
+    }
+}

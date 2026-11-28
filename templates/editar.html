@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Editar alimento | Sazón Express{% endblock %}
+{% block content %}
+<section class="formulario-contenedor">
+  <p class="etiqueta">Actualizar registro</p>
+  <h1>Editar alimento</h1>
+  <form method="POST">
+    <div class="campo"><label for="nombre">Nombre</label><input id="nombre" name="nombre" value="{{ producto.nombre }}" required></div>
+    <div class="campo"><label for="categoria">Categoría</label><input id="categoria" name="categoria" value="{{ producto.categoria }}" required></div>
+    <div class="campo"><label for="descripcion">Descripción</label><textarea id="descripcion" name="descripcion" required>{{ producto.descripcion }}</textarea></div>
+    <div class="campo"><label for="precio">Precio (MXN)</label><input id="precio" name="precio" type="number" min="0" step="0.01" value="{{ producto.precio }}" required></div>
+    <div class="campo"><label for="imagen">Dirección de imagen</label><input id="imagen" name="imagen" type="url" value="{{ producto.imagen }}"></div>
+    <button class="boton" type="submit">Guardar cambios</button>
+    <a class="boton claro" href="{{ url_for('admin') }}">Cancelar</a>
+  </form>
+</section>
+{% endblock %}

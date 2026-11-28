@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es" itemscope itemtype="https://schema.org/Restaurant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sazón Express: comida deliciosa para compartir.">
+  <title>{% block title %}Sazón Express{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/favicon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+  
+</head>
+<body>
+  
+  <header class="encabezado">
+    <div class="contenedor barra">
+      <a class="marca" href="{{ url_for('inicio') }}" aria-label="Sazón Express, ir al inicio">🌮 Sazón Express</a>
+      <nav aria-label="Navegación principal">
+        <ul class="nav-lista">
+          <li><a href="{{ url_for('inicio') }}">Inicio</a></li>
+          <li><a href="{{ url_for('menu') }}">Menú</a></li>
+          <li><a href="{{ url_for('contacto') }}">Contacto</a></li>
+          {% if session.get('usuario') %}
+            <li><a href="{{ url_for('admin') }}">Administrar</a></li>
+            <li><a href="{{ url_for('salir') }}">Salir</a></li>
+          {% else %}
+            <li><a href="{{ url_for('login') }}">Acceso</a></li>
+          {% endif %}
+        </ul>
+      </nav>
+      
+    </div>
+  </header>
+
+  {% with mensajes = get_flashed_messages(with_categories=true) %}
+    {% if mensajes %}
+      <div class="contenedor avisos" role="status">
+        {% for categoria, mensaje in mensajes %}
+          <p class="aviso {{ categoria }}">{{ mensaje }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <main id="contenido" class="contenedor">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie-grid">
+      <p><strong>Sazón Express</strong> · Comida rica para compartir.</p>
+      <p>© 2026 Sazón Express · Todos los derechos reservados.</p>
+      <p>Hecho con &hearts; en Guanajuato &mdash; ¡Buen provecho!</p>
+    </div>
+  </footer>
+</body>
+</html>
